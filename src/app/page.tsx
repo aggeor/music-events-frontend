@@ -173,12 +173,16 @@ export default function Home() {
     }
     const score = (e: Event) =>
       start(e) < day && tab !== "Past" ? day : start(e);
+    const rangeRank = (e: Event) =>
+      filter !== "All dates" && range(e) ? 1 : 0;
     const order = (a: Event, b: Event) =>
+      rangeRank(a) - rangeRank(b) ||
       (tab === "Past" ? -1 : 1) *
-      (a.start_date || start(a)).localeCompare(b.start_date || start(b));
+        (a.start_date || start(a)).localeCompare(b.start_date || start(b));
     return [...map.values()]
       .map((g) => g.sort(order))
       .sort(([a], [b]) => {
+        if (rangeRank(a) !== rangeRank(b)) return rangeRank(a) - rangeRank(b);
         if (tab === "Past") return end(b).localeCompare(end(a)) || order(a, b);
         if (tab === "Saved" && end(a) < day !== end(b) < day)
           return end(a) < day ? 1 : -1;
@@ -363,7 +367,7 @@ export default function Home() {
                         {d.slice(0, 4) !== day.slice(0, 4) || tab === "Past"
                           ? " " + d.slice(0, 4)
                           : ""}{" "}
-                        <i /> {time(e)}
+                        <i /> {range(e) ? "Check dates" : time(e)}
                         {g.length > 1 && <strong>+{g.length - 1} more</strong>}
                       </div>
                       <h3>{e.title}</h3>
