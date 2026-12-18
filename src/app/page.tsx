@@ -16,6 +16,7 @@ import {
   ArrowDown,
   Disc3,
 } from "lucide-react";
+import Sheet from "./components/Sheet";
 import DatePicker from "./components/DatePicker";
 import type { Event } from "@/types";
 import {
@@ -84,7 +85,7 @@ export default function Home() {
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<Event[]>([]);
   const [index, setIndex] = useState(0);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const cache = useRef(new Map<string, Event[]>());
   const [storageError, setStorageError] = useState(false);
   useEffect(() => {
@@ -341,10 +342,11 @@ export default function Home() {
                 <article key={e.id}>
                   <button
                     className="card"
+                    aria-haspopup="dialog"
                     onClick={() => {
                       setIndex(0);
                       setDetail(g);
-                      dialog.current?.showModal();
+                      setSheetOpen(true);
                     }}
                   >
                     <Art event={e} />
@@ -392,20 +394,14 @@ export default function Home() {
           </button>
         )}
       </main>
-      <dialog
-        ref={dialog}
-        aria-label="Event details"
-        onClick={(e) => {
-          if (e.target === dialog.current) dialog.current.close();
-        }}
-      >
+      <Sheet title="Event details" open={sheetOpen} onOpenChange={setSheetOpen}>
         {selected && (
           <div className="panel">
             <Art key={selected.id} event={selected} />
             <button
               className="close"
               aria-label="Close"
-              onClick={() => dialog.current?.close()}
+              onClick={() => setSheetOpen(false)}
             >
               <X />
             </button>
@@ -473,7 +469,7 @@ export default function Home() {
             </div>
           </div>
         )}
-      </dialog>
+      </Sheet>
     </>
   );
 }
