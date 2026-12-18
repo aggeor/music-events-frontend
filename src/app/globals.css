@@ -13,13 +13,12 @@ body {
 }
 button,
 a,
-select,
-input[type="date"] {
+summary {
   cursor: pointer;
 }
 button,
 a,
-.filters label {
+summary {
   transition:
     background 0.18s,
     color 0.18s,
@@ -27,9 +26,8 @@ a,
 }
 button,
 a,
-.filters label,
 .search,
-nav,
+header nav,
 .bar,
 .heading,
 .filters,
@@ -45,7 +43,6 @@ footer,
 }
 button:focus-visible,
 a:focus-visible,
-.filters label:focus-within,
 .search:focus-within {
   outline: 2px solid var(--lime);
   outline-offset: 3px;
@@ -75,22 +72,22 @@ header {
   width: 35px;
   height: 38px;
 }
-nav {
+header nav {
   gap: 30px;
   height: 100%;
 }
-nav button {
+header nav button {
   height: 100%;
   position: relative;
   font-size: 15px;
   color: var(--muted);
   font-weight: 550;
 }
-nav button[aria-pressed="true"],
-nav button:hover {
+header nav button[aria-pressed="true"],
+header nav button:hover {
   color: var(--lime);
 }
-nav button[aria-pressed="true"]:after {
+header nav button[aria-pressed="true"]:after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -99,7 +96,7 @@ nav button[aria-pressed="true"]:after {
   right: 0;
   background: var(--lime);
 }
-nav b {
+header nav b {
   font-size: 12px;
 }
 .search {
@@ -225,8 +222,7 @@ h2 {
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
-.filters button,
-.filters label,
+.filters > button,
 .more,
 footer button,
 .select {
@@ -238,21 +234,12 @@ footer button,
   font-weight: 550;
   position: relative;
 }
-.filters [aria-pressed="true"],
-.filters .active,
+.filters > [aria-pressed="true"],
 footer a,
 .empty button {
   background: var(--lime);
   color: #141414;
   border-color: transparent;
-}
-.filters input,
-.select select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
 }
 .cards {
   display: grid;
@@ -503,8 +490,7 @@ footer a {
     background: #141418;
     transform: scale(1.1);
   }
-  .filters button:hover,
-  .filters label:hover,
+  .filters > button:hover,
   .more:hover {
     border-color: var(--lime);
   }
@@ -516,7 +502,7 @@ footer a {
   .bar {
     gap: 4%;
   }
-  nav {
+  header nav {
     gap: 20px;
   }
 }
@@ -533,10 +519,10 @@ footer a {
   .search {
     width: 100%;
   }
-  nav {
+  header nav {
     margin-left: auto;
   }
-  nav button[aria-pressed="true"]:after {
+  header nav button[aria-pressed="true"]:after {
     display: none;
   }
   .hero {
@@ -565,14 +551,14 @@ footer a {
     width: 26px;
     height: 29px;
   }
-  nav {
+  header nav {
     gap: 14px;
   }
-  nav button {
+  header nav button {
     font-size: 13px;
     gap: 3px;
   }
-  nav svg {
+  header nav svg {
     display: none;
   }
   .bar {
@@ -630,8 +616,7 @@ footer a {
     gap: 6px;
     margin-bottom: 16px;
   }
-  .filters button,
-  .filters label {
+  .filters > button {
     font-size: 12px;
     padding: 9px 12px;
   }
@@ -678,5 +663,166 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+.calendar {
+  width: min(94vw, 390px);
+  border: 1px solid #44434b;
+  box-shadow: 0 24px 80px #0009;
+  border-radius: 24px;
+}
+.calendar-inner {
+  padding: 20px;
+}
+.calendar-title,
+.calendar-actions,
+.rdp-month_caption,
+.rdp-nav {
+  display: flex;
+  align-items: center;
+}
+.calendar-title {
+  gap: 9px;
+  color: var(--lilac);
+  font-weight: 650;
+  font-size: 15px;
+}
+.calendar-title button,
+.calendar .rdp-nav button {
+  background: #323237;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+.calendar-title button {
+  margin-left: auto;
+}
+.calendar .rdp-root {
+  position: relative;
+  margin: 18px 0;
+}
+.calendar .rdp-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: space-between;
+}
+.calendar .rdp-chevron {
+  fill: currentColor;
+  width: 18px;
+}
+.calendar .rdp-month_caption {
+  height: 36px;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.calendar .rdp-month_grid {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 12px;
+}
+.calendar th {
+  height: 34px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.calendar .rdp-day_button {
+  width: 94%;
+  aspect-ratio: 1;
+  margin: 2px auto;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 550;
+  position: relative;
+}
+.calendar button:disabled,
+.calendar [aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+.calendar .rdp-today button:after {
+  content: "";
+  position: absolute;
+  bottom: 9%;
+  height: 4px;
+  width: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.calendar .rdp-today button {
+  color: var(--lilac);
+}
+.calendar button:enabled:hover,
+.showtimes button:hover,
+.select:hover {
+  background: #403951;
+}
+.calendar .rdp-selected button,
+.calendar-actions button:last-child {
+  background: var(--lime);
+  color: #141414;
+  font-weight: 700;
+}
+.calendar-actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.calendar-actions button {
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.calendar-actions button:last-child:hover {
+  background: #ebffa1;
+}
+.select::-webkit-details-marker {
+  display: none;
+}
+.performances[open] svg {
+  transform: rotate(180deg);
+}
+.performances[open] .showtimes svg {
+  transform: none;
+}
+.showtimes {
+  max-height: 210px;
+  overflow: auto;
+  background: #161619;
+  border-radius: 14px;
+  padding: 6px;
+  margin-bottom: 16px;
+  scrollbar-color: #676073 transparent;
+  overscroll-behavior: contain;
+}
+.showtimes button {
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.showtimes [aria-pressed="true"] {
+  color: var(--lime);
+  background: #313525;
+}
+summary:focus-visible {
+  outline: 2px solid var(--lime);
+}
+@media (max-width: 500px) {
+  .calendar {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 24px 24px 0 0;
+  }
+  .calendar-inner {
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
   }
 }

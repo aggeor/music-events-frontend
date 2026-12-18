@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import {
   AudioLines,
   Heart,
-  CalendarDays,
+  Check,
   Search,
   MapPin,
   Clock3,
@@ -16,6 +16,7 @@ import {
   ArrowDown,
   Disc3,
 } from "lucide-react";
+import DatePicker from "./components/DatePicker";
 import type { Event } from "@/types";
 import {
   fetchEvents,
@@ -294,19 +295,12 @@ export default function Home() {
               {f}
             </button>
           ))}
-          <label className={custom ? "active" : ""}>
-            <CalendarDays size={16} />
-            {custom ? date(filter) + " " + filter.slice(0, 4) : "Pick date"}
-            <input
-              aria-label="Pick date"
-              type="date"
-              min={tab === "Discover" ? day : undefined}
-              max={tab === "Past" && day ? shift(day, -1) : undefined}
-              value={custom ? filter : ""}
-              onClick={(e) => e.currentTarget.showPicker?.()}
-              onChange={(e) => choose(e.target.value)}
-            />
-          </label>
+          <DatePicker
+            tab={tab}
+            day={day}
+            value={custom ? filter : ""}
+            choose={choose}
+          />
         </div>
         {storageError && (
           <p>Browser storage unavailable. Saves only last for this visit.</p>
@@ -418,20 +412,28 @@ export default function Home() {
             <div className="details">
               <h2>{selected.title}</h2>
               {detail.length > 1 && (
-                <label className="select">
-                  Choose performance <ChevronDown size={16} />
-                  <select
-                    aria-label="Choose performance"
-                    value={index}
-                    onChange={(e) => setIndex(+e.target.value)}
-                  >
+                <details className="performances" key={detail[0].id}>
+                  <summary className="select">
+                    Choose performance <ChevronDown size={16} />
+                  </summary>
+                  <div className="showtimes">
                     {detail.map((e, i) => (
-                      <option key={e.id} value={i}>
-                        {date(start(e))} {start(e).slice(0, 4)} · {time(e)}
-                      </option>
+                      <button
+                        key={e.id}
+                        aria-pressed={index === i}
+                        onClick={(ev) => {
+                          const menu = ev.currentTarget.closest("details")!;
+                          menu.open = false;
+                          menu.querySelector("summary")?.focus();
+                          setIndex(i);
+                        }}
+                      >
+                        <Dates e={e} />
+                        {index === i && <Check size={17} />}
+                      </button>
                     ))}
-                  </select>
-                </label>
+                  </div>
+                </details>
               )}
               <p>
                 <Clock3 />
