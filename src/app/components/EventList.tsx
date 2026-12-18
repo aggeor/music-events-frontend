@@ -6,7 +6,7 @@ import { Event } from "@/types";
 
 type Props = {
   events: Event[];
-  formatEventDate: (start: string, end: string) => string;
+  formatEventDate: (start: string | null, end: string | null) => string;
 };
 
 export default function EventList({ events, formatEventDate }: Props) {

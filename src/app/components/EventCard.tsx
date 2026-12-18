@@ -5,7 +5,7 @@ import { Event } from "@/types";
 
 type Props = {
   event: Event;
-  formatEventDate: (start: string, end: string) => string;
+  formatEventDate: (start: string | null, end: string | null) => string;
 };
 
 export default function EventCard({ event, formatEventDate }: Props) {
